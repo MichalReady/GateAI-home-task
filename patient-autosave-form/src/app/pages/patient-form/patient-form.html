@@ -1,0 +1,71 @@
+<div class="page">
+  <div class="card">
+    <div class="header">
+      <h1>Patient form</h1>
+      <p>Autosave on blur + Push (OCC)</p>
+    </div>
+
+    <form [formGroup]="form" class="grid">
+      <div class="field">
+        <label>שם מלא</label>
+        <input formControlName="patientFullName" (blur)="autosaveField('patientFullName')" />
+      </div>
+
+      <div class="field">
+        <label>ת״ז / מזהה</label>
+        <input formControlName="patientId" (blur)="autosaveField('patientId')" />
+      </div>
+
+      <div class="field">
+        <label>תאריך לידה</label>
+        <input type="date" formControlName="dateOfBirth" (blur)="autosaveField('dateOfBirth')" />
+      </div>
+
+      <div class="field">
+        <label>איש קשר</label>
+        <input formControlName="contactName" (blur)="autosaveField('contactName')" />
+      </div>
+
+      <div class="field">
+        <label>טלפון איש קשר</label>
+        <input formControlName="contactPhone" (blur)="autosaveField('contactPhone')" />
+      </div>
+
+      <div class="actions">
+        <label class="btn">
+          <input type="file" multiple hidden (change)="onPickFiles($event)" />
+          בחר קבצים
+        </label>
+      </div>
+    </form>
+
+    <div *ngIf="saving">שומר...</div>
+    <div *ngIf="error" style="color: #b00020; font-weight: 600">{{ error }}</div>
+
+    <div class="files" *ngIf="doc">
+      <div class="files-meta" style="margin: 8px 0; opacity: 0.85">
+        formVersion: {{ doc.formVersion }}
+      </div>
+
+      <div class="files-list" *ngIf="doc.files?.length">
+        <div class="file-row" *ngFor="let f of doc.files">
+          <div>
+            <div class="file-name">{{ f.originalName }}</div>
+            <div class="file-sub">Uploaded: {{ f.uploadStatus }} · Pushed: {{ f.pushStatus }}</div>
+          </div>
+
+          <label class="chk">
+            <input
+              type="checkbox"
+              [checked]="f.selectedForPush"
+              (change)="toggleSelectForPush(f, $event)"
+            />
+            לסמן לדחיפה
+          </label>
+        </div>
+      </div>
+
+      <div class="files-empty" *ngIf="!doc.files?.length">אין קבצים עדיין.</div>
+    </div>
+  </div>
+</div>
