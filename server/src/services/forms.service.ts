@@ -73,7 +73,6 @@ export async function updateFormData(params: {
     { new: true }
   )
     .lean<LeanForm>()
-    .exec();
 
   if (!updated) {
     const exists = await FormModel.exists({ _id: formId }).exec();
