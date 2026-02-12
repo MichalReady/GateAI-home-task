@@ -110,7 +110,6 @@ export async function markFileUploaded(params: {
         "files.$.storage.storageKey": storageKey,
         "files.$.storage.uploadedAt": new Date(),
       },
-      $inc: { "files.$.fileVersion": 1 },
     },
     { new: true }
   )
