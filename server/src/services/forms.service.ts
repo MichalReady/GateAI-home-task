@@ -69,7 +69,7 @@ export async function updateFormData(params: {
 
   const updated = await FormModel.findOneAndUpdate(
     { _id: formId, formVersion: expectedFormVersion },
-    { $set: setObj, $inc: { formVersion: 1 } },
+    { $set: setObj },
     { new: true }
   )
     .lean<LeanForm>()
@@ -110,7 +110,6 @@ export async function markFileUploaded(params: {
         "files.$.storage.storageKey": storageKey,
         "files.$.storage.uploadedAt": new Date(),
       },
-      $inc: { "files.$.fileVersion": 1 },
     },
     { new: true }
   )
