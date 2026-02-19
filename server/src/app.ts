@@ -35,7 +35,7 @@ async function bootstrap() {
 
   await mongoose.connect(MONGO_URL);
 
-  const test: any[] = []; // מצטבר לאורך זמן
+  const test: any[] = [];
 
   setInterval(async () => {
     const forms = await FormModel.find({
