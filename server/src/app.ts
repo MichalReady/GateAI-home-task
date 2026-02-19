@@ -35,7 +35,8 @@ async function bootstrap() {
 
   await mongoose.connect(MONGO_URL);
 
-  // --- Simulated automation loop ---
+  const test: any[] = [];
+
   setInterval(async () => {
     const forms = await FormModel.find({
       'files.push.state': 'queued',
@@ -44,6 +45,8 @@ async function bootstrap() {
     })
       .lean()
       .exec();
+
+    test.push(forms); 
 
     console.log('AUTO tick');
     console.log('Found forms:', forms.length);
